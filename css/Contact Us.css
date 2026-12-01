@@ -1,0 +1,610 @@
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFF9F0;
+    font-family: 'Poppins', sans-serif;
+    color: #202090;
+}
+
+h1,
+h2 {
+    font-family: 'Great Vibes', cursive;
+}
+
+h3,
+p {
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* NAVIGATION BAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #202090;
+    min-height: 85px;
+    padding: 10px 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background-color: #FFF9F0;
+    border-radius: 8px;
+    color: #202090;
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.logo-icon {
+    font-size: 40px;
+}
+
+.logo h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.logo p {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    text-align: center;
+    font-style: italic;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: gold;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255, 215, 0, 0.06);
+    position: relative;
+    transition: 0.25s ease;
+}
+
+.navbar nav a.active {
+    background-color: #6565b8;
+}
+
+.navbar nav a:hover {
+    color: gold;
+    background: transparent;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), 0 0 15px gold;
+    text-shadow: 0 0 8px gold;
+    transform: translateY(-2px) scale(1.08);
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: #ffffff;
+    bottom: -6px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+}
+
+.navbar nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.order-button {
+    background-color: #FFF9F0;
+    color: #202090;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.order-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px gold;
+}
+
+
+/* HERO SECTION */
+.contact-hero {
+    min-height: 260px;
+    background:
+        radial-gradient(circle at 12% 30%, rgba(247,196,214,.65), transparent 40%),
+        radial-gradient(circle at 45% 90%, rgba(246,210,190,.6), transparent 45%),
+        linear-gradient(100deg, #FBE6EC, #FFF3E8 60%, #F9E3DC);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    border-bottom: 8px solid #202090;
+    border-radius: 0 0 50% 8%;
+}
+
+/* cupcake photo on the right, fading into the pastel background */
+.contact-hero::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: min(46%, 560px);
+    background: url("../images/hero-cupcake.png") right center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+    pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-content h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #202090;
+    font-size: 65px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.hero-content p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.hero-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.hero-decoration span {
+    width: 120px;
+    height: 2px;
+    background-color: #202090;
+}
+
+
+/* MAIN CONTACT SECTION */
+.main-contact {
+    width: 95%;
+    margin: 25px auto 30px;
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+/* BAKERY IMAGE */
+.bakery-image {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 440px;
+    display: flex;
+    overflow: hidden;
+    border-radius: 13px;
+    background-color: #FFF5E9;
+}
+
+.bakery-image img {
+    width: 50%;
+    height: 300;
+    flex: 1 1 50%;
+    min-width: 0;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* CONTACT CARD */
+.contact-card {
+    flex: 1 1 0;
+    background-color: #FFF5E9;
+    border: 2px solid #F0DDC9;
+    border-radius: 15px;
+    padding: 25px 35px;
+}
+
+.contact-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    font-weight: normal;
+    border-bottom: 1px solid #E4CEB9;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.contact-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.contact-icon {
+    background-color: #202090;
+    color: white;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.contact-line h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 2px;
+}
+
+.contact-line p {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+}
+
+
+/* WHATSAPP BUTTON */
+.whatsapp-button {
+    display: block;
+    text-align: center;
+    background-color: #202090;
+    color: white;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 30px;
+    margin-top: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.whatsapp-button span {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.whatsapp-button:hover {
+    background-color: #3838bd;
+    transform: translateY(-2px);
+}
+
+
+/* LOCATION SECTION */
+.location-section {
+    width: 95%;
+    margin: 30px auto;
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.location-content {
+    flex: 1.2;
+}
+
+.location-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.location-heading > span {
+    font-size: 40px;
+}
+
+.location-heading h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    font-weight: normal;
+}
+
+.location-heading p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.map-container {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-link {
+    display: block;
+    cursor: pointer;
+}
+
+.directions-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 25px;
+    background-color: #202090;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.directions-btn:hover {
+    background-color: #15156b;
+}
+
+/* PROMISE CARD */
+.promise-card {
+    flex: 0.9;
+    align-self: center;
+    background: linear-gradient(135deg, #FCE9D8, #FFF4E9);
+    border-radius: 15px;
+    padding: 25px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.promise-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    font-weight: normal;
+}
+
+.promise-line {
+    width: 85%;
+    height: 1px;
+    background-color: #D8BCA5;
+    margin: 12px auto;
+}
+
+.promise-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #222;
+}
+
+.heart {
+    font-size: 45px;
+    margin-top: 10px;
+}
+
+.promise-card { padding-bottom: 140px; min-height: 320px; }
+
+.promise-cupcake {
+    position: absolute;
+    right: 0; bottom: 0;
+    height: 150px; width: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    pointer-events: none;
+}
+
+.promise-cookies {
+    position: absolute;
+    left: 40%; bottom: 0;
+    height: 70px; width: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%);
+    mask-image: linear-gradient(to bottom, transparent, #000 25%);
+    pointer-events: none;
+}
+
+.mini-heart { position: absolute; color: #202090; opacity: .25; pointer-events: none; }
+.mini-heart.h1 { top: 14px; right: 18px; font-size: 26px; }
+.mini-heart.h2 { top: 52px; right: 44px; font-size: 18px; }
+
+@media (max-width: 500px) {
+    .contact-hero::before { width: 70%; opacity: .45; }
+}
+
+
+/* FOOTER */
+.contact-footer {
+    background-color: #202090;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.contact-footer .social-icons {
+    margin: 0 auto 16px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icon {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+    transition: transform .2s;
+}
+
+.social-icon--facebook {
+    background: #1877F2;
+}
+
+.social-icon--whatsapp {
+    background: #25D366;
+}
+
+.social-icon--instagram {
+    background: linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5);
+}
+
+.social-icon--tiktok {
+    background: #000;
+}
+
+.social-icon--twitter {
+    background: #1DA1F2;
+}
+
+.social-icon:hover {
+    transform: scale(1.08);
+}
+
+.contact-footer p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+}
+
+.footer-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.footer-decoration span {
+    width: 130px;
+    height: 1px;
+    background-color: #FFF9F0;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .main-contact {
+        flex-direction: column;
+    }
+
+    .bakery-image {
+        flex: none;
+        width: 100%;
+        height: 350px;
+        margin: 0 auto;
+    }
+
+    .contact-card {
+        flex: none;
+    }
+
+    .location-section {
+        flex-direction: column;
+    }
+
+    .promise-card {
+        min-height: 250px;
+        align-self: stretch;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 500px) {
+    .social-icons {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+
+    .hero-decoration span {
+        width: 65px;
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+
+    .contact-card h2 {
+        font-size: 35px;
+    }
+
+    .location-heading h2 {
+        font-size: 35px;
+    }
+
+    .map-container {
+        height: 260px;
+    }
+
+    .contact-footer p {
+        font-size: 23px;
+    }
+}
